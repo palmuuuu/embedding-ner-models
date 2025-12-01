@@ -1,0 +1,139 @@
+Loading dataset...
+Found cached dataset conll2003 (/Users/palmuuu/.cache/huggingface/datasets/conll2003/conll2003/1.0.0/9a4d16a94f8674ba3466315300359b0acd891b68b6c8743ddf60b9c702adce98)
+100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 3/3 [00:00<00:00, 525.29it/s]
+Extracting named entities and sentences...
+Creating prototypes...
+Training Word2Vec model...
+
+Testing models on example sentences...
+
+Test sentence: EU rejects German call to boycott British lamb .
+Expected labels: ['ORG', 'O', 'MISC', 'O', 'O', 'O', 'MISC', 'O', 'O']
+
+model1 results:
+Predicted labels: ['ORG', 'O', 'ORG', 'O', 'O', 'O', 'LOC', 'O', 'O']
+Accuracy: 77.78%
+Word-by-word details:
+  EU: ORG (similarity: 1.000)
+  rejects: O (similarity: 0.000)
+  German: ORG (similarity: 1.000)
+  call: O (similarity: 0.000)
+  to: O (similarity: 0.000)
+  boycott: O (similarity: 0.000)
+  British: LOC (similarity: 1.000)
+  lamb: O (similarity: 0.000)
+  .: O (similarity: 0.000)
+
+model2 results:
+Predicted labels: ['MISC', 'O', 'MISC', 'O', 'O', 'O', 'MISC', 'O', 'O']
+Accuracy: 88.89%
+Word-by-word details:
+  EU: MISC (similarity: 0.989)
+  rejects: O (similarity: 0.000)
+  German: MISC (similarity: 0.946)
+  call: O (similarity: 0.000)
+  to: O (similarity: 0.000)
+  boycott: O (similarity: 0.000)
+  British: MISC (similarity: 0.901)
+  lamb: O (similarity: 0.000)
+  .: O (similarity: 0.000)
+
+model3 results:
+Predicted labels: ['PER', 'O', 'LOC', 'O', 'O', 'O', 'LOC', 'O', 'O']
+Accuracy: 66.67%
+Word-by-word details:
+  EU: PER (similarity: 0.887)
+  rejects: O (similarity: 0.000)
+  German: LOC (similarity: 0.852)
+  call: O (similarity: 0.000)
+  to: O (similarity: 0.000)
+  boycott: O (similarity: 0.000)
+  British: LOC (similarity: 0.830)
+  lamb: O (similarity: 0.000)
+  .: O (similarity: 0.000)
+
+Test sentence: John Smith visited London and Paris last summer .
+Expected labels: ['PER', 'PER', 'O', 'LOC', 'O', 'LOC', 'O', 'O', 'O']
+
+model1 results:
+Predicted labels: ['PER', 'PER', 'O', 'LOC', 'O', 'PER', 'O', 'O', 'O']
+Accuracy: 88.89%
+Word-by-word details:
+  John: PER (similarity: 1.000)
+  Smith: PER (similarity: 1.000)
+  visited: O (similarity: 0.000)
+  London: LOC (similarity: 1.000)
+  and: O (similarity: 0.000)
+  Paris: PER (similarity: 1.000)
+  last: O (similarity: 0.000)
+  summer: O (similarity: 0.000)
+  .: O (similarity: 0.000)
+
+model2 results:
+Predicted labels: ['PER', 'LOC', 'O', 'MISC', 'O', 'ORG', 'O', 'O', 'O']
+Accuracy: 66.67%
+Word-by-word details:
+  John: PER (similarity: 0.994)
+  Smith: LOC (similarity: 0.976)
+  visited: O (similarity: 0.000)
+  London: MISC (similarity: 0.929)
+  and: O (similarity: 0.000)
+  Paris: ORG (similarity: 0.921)
+  last: O (similarity: 0.000)
+  summer: O (similarity: 0.000)
+  .: O (similarity: 0.000)
+
+model3 results:
+Predicted labels: ['PER', 'PER', 'O', 'LOC', 'O', 'ORG', 'O', 'O', 'O']
+Accuracy: 88.89%
+Word-by-word details:
+  John: PER (similarity: 0.928)
+  Smith: PER (similarity: 0.918)
+  visited: O (similarity: 0.000)
+  London: LOC (similarity: 0.862)
+  and: O (similarity: 0.000)
+  Paris: ORG (similarity: 0.897)
+  last: O (similarity: 0.000)
+  summer: O (similarity: 0.000)
+  .: O (similarity: 0.000)
+
+Evaluating models on full test dataset...
+
+Model 1 results:
+
+Evaluation Metrics:
+-----------------------------------------------------------------
+Entity Type   Precision     Recall         F1    Support
+-----------------------------------------------------------------
+PER              46.29%     44.10%     45.17%       2773
+LOC              39.30%     79.64%     52.63%       1925
+ORG              25.69%     43.91%     32.41%       2496
+MISC             18.68%     42.05%     25.87%        918
+macro_avg        32.49%     52.42%     39.02%          -
+
+Model 2 results:
+
+Evaluation Metrics:
+-----------------------------------------------------------------
+Entity Type   Precision     Recall         F1    Support
+-----------------------------------------------------------------
+PER              19.07%     26.29%     22.10%       2773
+LOC              35.12%     10.55%     16.22%       1925
+ORG               9.92%     18.27%     12.86%       2496
+MISC             13.55%     56.10%     21.83%        918
+macro_avg        19.42%     27.80%     18.25%          -
+
+Model 3 results:
+
+Evaluation Metrics:
+-----------------------------------------------------------------
+Entity Type   Precision     Recall         F1    Support
+-----------------------------------------------------------------
+PER              21.88%     42.95%     28.99%       2773
+LOC              18.23%     23.64%     20.58%       1925
+ORG              19.46%     38.18%     25.78%       2496
+MISC              0.00%      0.00%      0.00%        918
+macro_avg        14.89%     26.19%     18.84%          -
+
+Saving data to files...
+Processing complete!
